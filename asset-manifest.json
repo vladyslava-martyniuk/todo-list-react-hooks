@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/todo-react/static/css/main.b2246797.css",
-    "main.js": "/todo-react/static/js/main.0859e1dc.js",
-    "index.html": "/todo-react/index.html",
-    "main.b2246797.css.map": "/todo-react/static/css/main.b2246797.css.map",
-    "main.0859e1dc.js.map": "/todo-react/static/js/main.0859e1dc.js.map"
+    "main.css": "/todo-list-react-hooks/static/css/main.b2246797.css",
+    "main.js": "/todo-list-react-hooks/static/js/main.3c1c65a5.js",
+    "index.html": "/todo-list-react-hooks/index.html",
+    "main.b2246797.css.map": "/todo-list-react-hooks/static/css/main.b2246797.css.map",
+    "main.3c1c65a5.js.map": "/todo-list-react-hooks/static/js/main.3c1c65a5.js.map"
   },
   "entrypoints": [
     "static/css/main.b2246797.css",
-    "static/js/main.0859e1dc.js"
+    "static/js/main.3c1c65a5.js"
   ]
 }
