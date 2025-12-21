@@ -1,4 +1,4 @@
-import { Component } from "react";
+import { useState, useEffect } from "react";
 import styled from "styled-components";
 
 const Form = styled.form`
@@ -32,40 +32,39 @@ const Button = styled.button`
   }
 `;
 
-export class TodosEditor extends Component {
-  state = { text: "" };
+const TodosEditor = ({ onSubmit }) => {
+  const [text, setText] = useState("");
 
-  handleChange = (e) => {
-    const { name, value } = e.target;
-    this.setState({ [name]: value });
+  const handleChange = (e) => {
+    setText(e.target.value);
   };
 
-  handleSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    this.props.onSubmit(this.state);
-    this.setState({ text: "" });
+    onSubmit({ text });
+    setText("");
   };
 
-  render() {
-    const { text } = this.state;
+  useEffect(() => {
+    console.log("Text changed:", text);
+  }, [text]);
 
-    return (
-      <Form onSubmit={this.handleSubmit}>
-        <label>
-          Name:
-          <Input
-            type="text"
-            name="text"
-            value={text}
-            onChange={this.handleChange}
-            required
-          />
-        </label>
+  return (
+    <Form onSubmit={handleSubmit}>
+      <label>
+        Name:
+        <Input
+          type="text"
+          name="text"
+          value={text}
+          onChange={handleChange}
+          required
+        />
+      </label>
 
-        <Button type="submit">Add task</Button>
-      </Form>
-    );
-  }
-}
+      <Button type="submit">Add task</Button>
+    </Form>
+  );
+};
 
 export default TodosEditor;

@@ -1,4 +1,4 @@
-import { Component } from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 
 const List = styled.ul`
@@ -36,24 +36,38 @@ const DeleteButton = styled.button`
   }
 `;
 
-export class TodosList extends Component {
-  render() {
-    const { todos, onDelete } = this.props;
+const TodoText = styled.span`
+  text-decoration: ${({ completed }) => (completed ? "line-through" : "none")};
+  color: ${({ completed }) => (completed ? "#999" : "#000")};
+`;
 
-    return (
-      <List>
-        {todos.map(({ id, text }) => (
+export const TodosList = ({ todos, onDelete }) => {
+  const [completedIds, setCompletedIds] = useState([]);
+
+  const handleToggle = (id) => {
+    setCompletedIds((prev) =>
+      prev.includes(id) ? prev.filter((cid) => cid !== id) : [...prev, id]
+    );
+  };
+
+  return (
+    <List>
+      {todos.map(({ id, text }) => {
+        const completed = completedIds.includes(id);
+        return (
           <ListItem key={id}>
             <Label>
-              <input type="checkbox" />
-              {text}
+              <input
+                type="checkbox"
+                checked={completed}
+                onChange={() => handleToggle(id)}
+              />
+              <TodoText completed={completed}>{text}</TodoText>
             </Label>
             <DeleteButton onClick={() => onDelete(id)}>Delete</DeleteButton>
           </ListItem>
-        ))}
-      </List>
-    );
-  }
-}
-
-export default TodosList;
+        );
+      })}
+    </List>
+  );
+};
